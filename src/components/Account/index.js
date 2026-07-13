@@ -1,16 +1,12 @@
+import {withRouter} from 'react-router-dom'
 import Cookies from 'js-cookie'
+
 import Header from '../Header'
 import Footer from '../Footer'
 
 import './index.css'
 
 const Account = props => {
-  const username = localStorage.getItem('username')
-  const password = localStorage.getItem('password')
-  // to convert into astric we can use the repeat function
-  // syntax : string.repeat(count);
-
-  const passwordInAsterisk = '*'.repeat(password.length)
   const onClickLogout = () => {
     const {history} = props
     Cookies.remove('jwt_token')
@@ -18,38 +14,34 @@ const Account = props => {
   }
 
   return (
-    <div className="account-root-container">
+    <div className="account-container">
       <Header />
-      <div className="account-details-container">
-        <p className="account-heading">Account</p>
-        <hr className="hr-line" />
-        <div className="member-details-container">
-          <p className="membership-heading">Member ship</p>
-          <div>
-            <p className="membership-email">{username}@gmail.com</p>
-            <p className="membership-password">Password {passwordInAsterisk}</p>
+      <div className="account-content">
+        <h1 className="account-heading">Account</h1>
+        <div className="account-details">
+          <div className="account-row">
+            <p className="account-label">Member ship</p>
+            <p className="account-value">username@gmail.com</p>
           </div>
+          <hr className="account-divider" />
+          <div className="account-row">
+            <p className="account-label">Password</p>
+            <p className="account-value">********</p>
+          </div>
+          <hr className="account-divider" />
+          <div className="account-row">
+            <p className="account-label">Plan details </p>
+            <p className="account-value">Premium</p>
+          </div>
+          <p className="account-value">Ultra HD</p>
         </div>
-        <hr className="hr-line" />
-        <div className="membership-container">
-          <p className="plan-details">Plan details</p>
-          <p className="membership-premium">Premium</p>
-          <p className="ultra-hd">Ultra HD</p>
-        </div>
-        <hr className="hr-line" />
-        <div className="account-logout-container">
-          <button
-            onClick={onClickLogout}
-            className="account-logout"
-            type="button"
-          >
-            Logout
-          </button>
-        </div>
+        <button type="button" className="logout-button" onClick={onClickLogout}>
+          Logout
+        </button>
       </div>
       <Footer />
     </div>
   )
 }
 
-export default Account
+export default withRouter(Account)

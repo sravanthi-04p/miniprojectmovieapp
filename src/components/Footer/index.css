@@ -1,32 +1,21 @@
-.footer-container {
+.footer {
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
-}
-.social-list {
-  list-style-type: none;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
   align-items: center;
-}
-.footer-head {
-  font-family: 'Roboto';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  color: #ffffff;
+  padding: 24px;
 }
 
-.social-icon {
-  font-family: 'Roboto';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 21px;
-  text-align: center;
+.footer-icons {
+  display: flex;
+}
+
+.footer-icon {
   color: #fff;
-  margin: 24px;
+  font-size: 20px;
+  margin: 0 10px;
+}
+
+.contact-us-text {
+  color: #fff;
+  margin-top: 12px;
 }

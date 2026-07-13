@@ -1,116 +1,79 @@
-import './index.css'
-import Loader from 'react-loader-spinner'
 import {Component} from 'react'
-import Cookies from 'js-cookie'
 import {Link} from 'react-router-dom'
+import Cookies from 'js-cookie'
+
 import Header from '../Header'
-import FailureView from '../FailureView'
 import Footer from '../Footer'
+import Loader from '../Loader'
+import FailureView from '../FailureView'
+
+import './index.css'
 
 const apiStatusConstants = {
   initial: 'INITIAL',
+  inProgress: 'IN_PROGRESS',
   success: 'SUCCESS',
   failure: 'FAILURE',
-  inProgress: 'IN_PROGRESS',
 }
 
 class Popular extends Component {
   state = {
-    popularData: [],
+    popularList: [],
     apiStatus: apiStatusConstants.initial,
   }
 
-  componentDidMount = () => {
-    this.renderPopularMoviesData()
+  componentDidMount() {
+    this.getPopularMovies()
   }
 
-  renderPopularMoviesData = async () => {
-    this.setState({
-      apiStatus: apiStatusConstants.inProgress,
-    })
-
+  getPopularMovies = async () => {
+    this.setState({apiStatus: apiStatusConstants.inProgress})
     const jwtToken = Cookies.get('jwt_token')
     const url = 'https://apis.ccbp.in/movies-app/popular-movies'
     const options = {
-      headers: {
-        Authorization: `Bearer ${jwtToken}`,
-      },
+      headers: {Authorization: `Bearer ${jwtToken}`},
       method: 'GET',
     }
-
     const response = await fetch(url, options)
-    console.log(response)
     if (response.ok === true) {
-      const fetchedData = await response.json()
-      console.log(fetchedData)
-      const updatedData = fetchedData.results.map(eachMovie => ({
-        title: eachMovie.title,
-        backdropPath: eachMovie.backdrop_path,
-        overview: eachMovie.overview,
-        id: eachMovie.id,
-        posterUrl: eachMovie.poster_path,
+      const data = await response.json()
+      const updatedList = data.results.map(movie => ({
+        id: movie.id,
+        posterPath: movie.poster_path,
+        title: movie.title,
       }))
       this.setState({
-        popularData: updatedData,
+        popularList: updatedList,
         apiStatus: apiStatusConstants.success,
       })
-    }
-    if (response.status === 401) {
-      this.setState({
-        apiStatus: apiStatusConstants.failure,
-      })
+    } else {
+      this.setState({apiStatus: apiStatusConstants.failure})
     }
   }
 
-  renderSuccessView = () => {
-    const {popularData} = this.state
-
-    return (
-      <div className="popular-movie-container">
-        <ul className="popular-ul-container">
-          {popularData.map(each => (
-            <Link to={`/movies/${each.id}`} key={each.id} target="blank">
-              <li className="popular-li-item" key={each.id}>
-                <img
-                  className="popular-poster"
-                  src={each.posterUrl}
-                  alt={each.title}
-                />
-              </li>
-            </Link>
-          ))}
-        </ul>
-      </div>
-    )
-  }
-
-  onRetry = () => {
-    this.renderPopularMoviesData()
-  }
-
-  renderFailureView = () => <FailureView onRetry={this.onRetry} />
-
-  renderLoadingView = () => (
-    <div className="loader-container">
-      <Loader
-        testid="loader"
-        type="TailSpin"
-        height={35}
-        width={380}
-        color="#D81F26"
-      />
-    </div>
-  )
-
-  renderPopularMovies = () => {
-    const {apiStatus} = this.state
+  renderContent = () => {
+    const {apiStatus, popularList} = this.state
     switch (apiStatus) {
-      case apiStatusConstants.success:
-        return this.renderSuccessView()
-      case apiStatusConstants.failure:
-        return this.renderFailureView()
       case apiStatusConstants.inProgress:
-        return this.renderLoadingView()
+        return <Loader />
+      case apiStatusConstants.failure:
+        return <FailureView onRetry={this.getPopularMovies} />
+      case apiStatusConstants.success:
+        return (
+          <ul className="popular-list">
+            {popularList.map(movie => (
+              <li key={movie.id} className="popular-item">
+                <Link to={`/movies/${movie.id}`}>
+                  <img
+                    src={movie.posterPath}
+                    alt={movie.title}
+                    className="popular-image"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )
       default:
         return null
     }
@@ -118,11 +81,9 @@ class Popular extends Component {
 
   render() {
     return (
-      <div className="Popular-container">
+      <div className="popular-container">
         <Header />
-        <div className="popular-result-container">
-          {this.renderPopularMovies()}
-        </div>
+        {this.renderContent()}
         <Footer />
       </div>
     )

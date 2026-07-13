@@ -1,0 +1,90 @@
+.movie-item-details-route {
+  background-color: #000;
+  min-height: 100vh;
+}
+
+.details-banner {
+  background-size: cover;
+  background-position: center;
+  min-height: 60vh;
+}
+
+.details-banner-content {
+  padding: 40px;
+  max-width: 600px;
+}
+
+.movie-title {
+  color: #fff;
+}
+
+.movie-meta {
+  display: flex;
+}
+
+.movie-meta-text {
+  color: #d0d0d0;
+  margin-right: 16px;
+}
+
+.movie-overview {
+  color: #fff;
+  margin-top: 12px;
+}
+
+.play-button {
+  margin-top: 16px;
+  padding: 10px 24px;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.details-section {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 24px 32px;
+}
+
+.details-column {
+  margin-right: 40px;
+  margin-bottom: 24px;
+}
+
+.details-heading {
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 8px;
+  margin-top: 12px;
+}
+
+.details-list {
+  list-style-type: none;
+  color: #fff;
+}
+
+.details-list-item {
+  color: #fff;
+}
+
+.similar-movies-section {
+  padding: 24px 32px;
+}
+
+.similar-movies-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+}
+
+.similar-movie-item {
+  margin: 8px;
+}
+
+.similar-movie-image {
+  width: 150px;
+  border-radius: 4px;
+}
